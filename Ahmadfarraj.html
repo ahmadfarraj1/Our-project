@@ -1,0 +1,105 @@
+<?php
+class Category
+{
+
+  private $conn;
+  private $tablecategory = "categories";
+
+  public $id;
+  public $parent_id;
+
+  public $name;
+
+
+  public function __construct($db)
+  {
+    $this->conn = $db;
+  }
+
+  //Start Insert  categories   //
+
+  public function addcategories()
+  {
+
+    $quaryAdd = "INSERT INTO {$this->tablecategory}(parent_id,name)VALUES(:parent_id,:name)";
+
+    $addstmt = $this->conn->prepare($quaryAdd);
+
+    $addstmt->bindParam(":parent_id", $this->parent_id);
+    $addstmt->bindParam(":name", $this->name);
+
+    return $addstmt->execute();
+  }
+
+  //End INsert categores  //
+
+
+  //Start select all categores  //
+  public function getallcategories()
+  {
+
+    $getcategores = "SELECT * FROM {$this->tablecategory}";
+
+    $stmtgetcategores = $this->conn->prepare($getcategores);
+
+    $stmtgetcategores->execute();
+
+    return $stmtgetcategores->fetchAll(PDO::FETCH_ASSOC);
+  }
+  //End Select all categores //
+
+  // Start Select one categore  //
+  public function getcategore($id)
+  {
+
+    $getcategor = "SELECT * FROM {$this->tablecategory} WHERE id=:id";
+
+    $stmtcategor = $this->conn->prepare($getcategor);
+
+    $stmtcategor->bindParam(":id", $id);
+
+    $stmtcategor->execute();
+
+    return $stmtcategor->fetch(PDO::FETCH_ASSOC);
+  }
+  // End Select one categore  //
+
+  //Start  Update one categore   //
+  public function updateCategory($id)
+  {
+    $query = "UPDATE {$this->tablecategory}
+              SET parent_id = :parent_id,
+                  name = :name
+              WHERE id = :id";
+
+    $stmt = $this->conn->prepare($query);
+
+    $stmt->bindParam(":parent_id", $this->parent_id);
+    $stmt->bindParam(":name", $this->name);
+    $stmt->bindParam(":id", $id);
+
+    return $stmt->execute();
+  }
+
+  //End  Update one categore   //
+
+  //Start delete one categore //
+
+  public function deleteCategory($id)
+  {
+    $query = "DELETE FROM {$this->tablecategory} WHERE id = :id";
+
+    $stmt = $this->conn->prepare($query);
+
+    $stmt->bindParam(":id", $id);
+
+    return $stmt->execute();
+  }
+
+
+  //End delete one categore //
+
+
+
+
+}
